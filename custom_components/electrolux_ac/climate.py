@@ -32,6 +32,15 @@ import logging
 
 SWING_MODES = [SWING_OFF, SWING_VERTICAL]
 
+# The appliance's mode names (lowercased), in the order they are offered.
+APPLIANCE_MODES = {
+  'cool': HVACMode.COOL,
+  'dry': HVACMode.DRY,
+  'fanonly': HVACMode.FAN_ONLY,
+  'heat': HVACMode.HEAT,
+}
+DEFAULT_HVAC_MODES = [HVACMode.OFF, HVACMode.COOL, HVACMode.DRY, HVACMode.FAN_ONLY]
+
 _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(
@@ -67,7 +76,6 @@ class ElectroluxClimate(ClimateEntity):
   )
   _attr_preset_modes = [PRESET_NONE, PRESET_SLEEP]
   _attr_target_temperature_step = TARGET_TEMPERATURE_STEP
-  _attr_hvac_modes = [HVACMode.OFF, HVACMode.COOL, HVACMode.DRY, HVACMode.FAN_ONLY]
   _attr_fan_modes = [FAN_AUTO, FAN_LOW, FAN_MEDIUM, FAN_HIGH]
   _attr_swing_modes = SWING_MODES
   _attr_name = None
@@ -139,18 +147,15 @@ class ElectroluxClimate(ClimateEntity):
     mode = (self._appliance._states.get('mode') or '').lower()
     if appliance_state == 'off':
       return HVACMode.OFF
-    if mode == 'cool':
-      return HVACMode.COOL
-    elif mode == 'dry':
-      return HVACMode.DRY
-    elif mode == 'fanonly':
-      return HVACMode.FAN_ONLY
-    else:
-      return HVACMode.OFF
+    return APPLIANCE_MODES.get(mode, HVACMode.OFF)
 
   @property
   def hvac_modes(self) -> list[HVACMode]:
-    return self._attr_hvac_modes
+    """Return the modes this unit reports, or the defaults if it reports none."""
+    values = self._appliance.capabilities.get('mode', {}).get('values', {})
+    reported = {name.lower() for name in values}
+    modes = [mode for name, mode in APPLIANCE_MODES.items() if name in reported]
+    return [HVACMode.OFF, *modes] if modes else DEFAULT_HVAC_MODES
 
   @property
   def min_temp(self) -> float:
