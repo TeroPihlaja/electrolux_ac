@@ -6,7 +6,7 @@ Control and monitor your Electrolux portable air conditioner from Home Assistant
 
 **Climate entity**
 - On/Off
-- Modes: Cool, Dry, Fan Only
+- Modes: Cool, Dry, Fan Only, and Heat on units that report it
 - Fan speed: Auto, Low, Medium, High
 - Vertical swing
 - Target temperature (°C/°F)

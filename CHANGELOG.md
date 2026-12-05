@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added
+- Heat mode, on units that report it ([#3](https://github.com/TeroPihlaja/electrolux_ac/issues/3)). The mode list now follows the unit's reported capabilities. Not yet verified on heat-capable hardware.
+
 ## [1.2.2] - 2026-10-15
 
 ### Changed
