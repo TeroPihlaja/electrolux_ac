@@ -35,3 +35,21 @@ jobs:
           # Remove 'ignore: brands' once a PR is merged to home-assistant/brands
           # adding custom_integrations/electrolux_ac/ icon assets
           ignore: brands
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install test requirements
+        run: pip install -r requirements_test.txt
+
+      - name: Run tests
+        run: pytest tests/ -v
