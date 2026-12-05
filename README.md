@@ -57,7 +57,7 @@ Then restart Home Assistant.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements_test.txt
-.venv/bin/pip install electrolux-group-developer-sdk==0.6.1
+.venv/bin/pip install electrolux-group-developer-sdk==0.7.0
 .venv/bin/pytest tests/ -v
 ```
 
